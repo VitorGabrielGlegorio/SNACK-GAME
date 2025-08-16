@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Over - Snake Game</title>
+    <style>
+        @font-face {
+            font-family: 'Press Start 2P';
+            src: url('fonts/PressStart2P-Regular.ttf') format('truetype');
+            /* Certifique-se de ajustar o caminho para o arquivo da fonte conforme necessário */
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+            font-family: 'Press Start 2P', cursive; /* Usando uma fonte de pixel art */
+            color: #fff;
+        }
+
+        #restart-screen {
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        #score {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        #buttons {
+            display: flex;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #00ff9b;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        button:hover {
+            background-color: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div id="restart-screen">
+        <h2>Game Over</h2>
+        <p>Você perdeu! Sua pontuação foi:</p>
+        <p id="score">0</p>
+        <div id="buttons">
+            <button id="restart-button">Recomeçar</button>
+            <button id="menu-button">Menu</button>
+        </div>
+        <div id="rank">
+            <h2>Ranking</h2>
+            <ol id="top-5"></ol>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const restartButton = document.getElementById('restart-button');
+            const menuButton = document.getElementById('menu-button');
+            const scoreDisplay = document.getElementById('score');
+            const top5List = document.getElementById('top-5');
+
+            // Obtem o score da URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const score = urlParams.get('score') || 0; // Se não houver score na URL, define como 0
+
+            // Exibe o score na página
+            scoreDisplay.textContent = score;
+
+            // Adiciona o jogador e pontuação ao localStorage
+            const playerName = localStorage.getItem('playerName');
+            const playerScore = { name: playerName, score: parseInt(score) };
+            let playerList = JSON.parse(localStorage.getItem('playerList')) || [];
+            playerList.push(playerScore);
+            playerList.sort((a, b) => b.score - a.score); // Ordena do maior para o menor
+            localStorage.setItem('playerList', JSON.stringify(playerList));
+
+            // Mostra o ranking na página
+            const top5 = playerList.slice(0, 5); // Pega apenas os 5 melhores
+            top5.forEach((player, index) => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `${player.name}: ${player.score}`;
+                top5List.appendChild(listItem);
+            });
+
+            // Adiciona evento de clique ao botão de recomeçar
+            restartButton.addEventListener('click', () => {
+                window.location.href = 'Jogo_cobrinha.html';
+            });
+
+            // Adiciona evento de clique ao botão de voltar ao menu
+            menuButton.addEventListener('click', () => {
+                window.location.href = 'Menu.html';
+            });
+        });
+    </script>
+</body>
+</html>

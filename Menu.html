@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Adicionando Font Awesome -->
+    <style>
+        @font-face {
+            font-family: 'Press Start 2P';
+            src: url('fonts/PressStart2P-Regular.ttf') format('truetype');
+            /* Certifique-se de ajustar o caminho para o arquivo da fonte conforme necessário */
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+            font-family: 'Press Start 2P', cursive; /* Usando uma fonte de pixel art */
+        }
+
+        #menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #00ff9b;
+            border-radius: 10px;
+            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                            linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px); /* Fundo quadriculado */
+        }
+
+        #menu h2 {
+            color: #FFF;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .input-container {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .input-container label {
+            color: #FFF;
+            margin-right: 10px;
+        }
+
+        .input-container input {
+            padding: 5px;
+            border: 1px solid #00ff9b;
+            border-radius: 5px;
+            background-color: transparent;
+            color: #FFF;
+            font-family: 'Press Start 2P', cursive;
+            width: 200px;
+            text-align: center;
+        }
+
+        #start-button {
+            padding: 10px 20px;
+            background-color: #00ff9b;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            text-align: center;
+        }
+
+        #start-button:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        #start-button i {
+            margin-right: 5px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="menu">
+        <h2>Snake Game</h2>
+        <div class="input-container">
+            <label for="player-name">Nome do jogador:</label>
+            <input type="text" id="player-name" placeholder="Insira seu nome">
+        </div>
+        <button id="start-button">
+            <i class="fas fa-play"></i> <!-- Ícone de play da Font Awesome -->
+            Iniciar Jogo
+        </button>
+    </div>
+    <div id="game-board" class="hidden">
+        <!-- Tabuleiro do jogo será colocado aqui -->
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menu = document.getElementById('menu');
+            const startButton = document.getElementById('start-button');
+
+            startButton.addEventListener('click', () => {
+                const playerName = document.getElementById('player-name').value;
+                if (playerName.trim() !== '') {
+                    menu.classList.add('hidden');
+                    localStorage.setItem('playerName', playerName); // Salva o nome do jogador no localStorage
+                    window.location.href = 'Jogo_cobrinha.html';
+                } else {
+                    alert('Por favor, insira um nome de jogador válido!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
